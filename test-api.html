@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+</head>
+<body>
+    <h1>Testing tRPC API</h1>
+    <button onclick="testAPI()">Test API</button>
+    <pre id="result"></pre>
+
+    <script>
+        async function testAPI() {
+            const resultEl = document.getElementById('result');
+            resultEl.textContent = 'Testing...';
+            
+            try {
+                // Test the tRPC endpoint
+                const input = { city: 'London' };
+                const url = `/trpc/getWeatherByCity?input=${encodeURIComponent(JSON.stringify(input))}`;
+                
+                resultEl.textContent += '\nURL: ' + url;
+                
+                const response = await fetch(url);
+                resultEl.textContent += '\nStatus: ' + response.status;
+                
+                const text = await response.text();
+                resultEl.textContent += '\nResponse: ' + text;
+                
+                const data = JSON.parse(text);
+                resultEl.textContent += '\nParsed: ' + JSON.stringify(data, null, 2);
+            } catch (err) {
+                resultEl.textContent += '\nError: ' + err.message;
+                resultEl.textContent += '\nStack: ' + err.stack;
+            }
+        }
+    </script>
+</body>
+</html>
+
